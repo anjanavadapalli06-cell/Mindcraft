@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Logic Boost</title>
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+</head>
+
+<body style="text-align:center; font-family:Arial; background-color:#e6f2ff;">
+
+<!-- HOME -->
+<div id="home">
+<h1>Logic Boost</h1>
+
+<button onclick="show('hack')">Hackathon</button>
+<button onclick="show('puzzle')">Puzzles</button>
+<button onclick="show('multi')">Multiplayer</button>
+</div>
+
+<!-- HACKATHON -->
+<div id="hack" style="display:none;">
+<h2>Hackathon Details</h2>
+
+<p>➡️ <b>ABC College</b></p>
+<p>Event: Code Fest</p>
+<p>Programs: Coding, Debugging</p>
+<p>Time: 10 AM - 5 PM</p>
+<p>Rules: Team of 3</p>
+
+<br>
+
+<p>➡️ <b>XYZ College</b></p>
+<p>Event: Tech Hack Day</p>
+<p>Programs: Web Design, Quiz</p>
+<p>Time: 9 AM - 4 PM</p>
+<p>Rules: Individual</p>
+
+<br>
+
+<p>Scan to Register</p>
+
+<!-- REAL QR (change link if needed) -->
+<img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=https://www.google.com">
+
+<br><br>
+<button onclick="show('home')">Back</button>
+</div>
+
+<!-- PUZZLE -->
+<div id="puzzle" style="display:none;">
+<h2>Puzzle Zone</h2>
+
+<p>2, 4, 8, 16, ?</p>
+
+<input id="ans" placeholder="Enter answer">
+<br><br>
+
+<button onclick="check()">Submit</button>
+<button onclick="hint()">Hint</button>
+
+<p id="res"></p>
+<p id="hint"></p>
+
+<br>
+<button onclick="show('home')">Back</button>
+</div>
+
+<!-- MULTIPLAYER -->
+<div id="multi" style="display:none;">
+<h2>Multiplayer</h2>
+<p>Coming Soon</p>
+
+<button onclick="show('home')">Back</button>
+</div>
+
+<script>
+function show(x){
+document.getElementById("home").style.display="none";
+document.getElementById("hack").style.display="none";
+document.getElementById("puzzle").style.display="none";
+document.getElementById("multi").style.display="none";
+
+document.getElementById(x).style.display="block";
+}
+
+function check(){
+var a=document.getElementById("ans").value;
+if(a=="32")
+document.getElementById("res").innerText="Correct!";
+else
+document.getElementById("res").innerText="Wrong!";
+}
+
+function hint(){
+document.getElementById("hint").innerText="Multiply by 2";
+}
+</script>
+
+</body>
+</html>
